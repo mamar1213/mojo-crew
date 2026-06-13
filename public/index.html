@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1b4332">
+  <title>Mojo Crew</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- TITLE SCREEN -->
+  <div id="screen-title" class="screen active">
+    <div class="title-bg">
+      <h1 class="game-title">MOJO<br>CREW</h1>
+      <p class="subtitle">Kelurahan Mojo 2 • Kecamatan Gubeng</p>
+      <div class="title-buttons">
+        <button id="btn-create" class="btn btn-primary">BUAT RUANGAN</button>
+        <button id="btn-join" class="btn btn-secondary">GABUNG</button>
+      </div>
+      <p class="credit">KKN NR 11 — UNTAG Surabaya</p>
+    </div>
+  </div>
+
+  <!-- NAME INPUT -->
+  <div id="screen-name" class="screen">
+    <div class="panel">
+      <h2 id="name-heading">Nama Panggilan</h2>
+      <input type="text" id="input-name" maxlength="12" placeholder="Masukkan nama..." autocomplete="off">
+      <div id="join-code-wrap" style="display:none">
+        <input type="text" id="input-code" maxlength="6" placeholder="Kode ruangan" autocomplete="off" style="text-transform:uppercase">
+      </div>
+      <button id="btn-name-ok" class="btn btn-primary">LANJUT</button>
+      <button id="btn-name-back" class="btn btn-ghost">Kembali</button>
+    </div>
+  </div>
+
+  <!-- LOBBY -->
+  <div id="screen-lobby" class="screen">
+    <div class="lobby-panel">
+      <div class="lobby-header">
+        <h2>KODE MOJO</h2>
+        <div class="room-code" id="room-code">------</div>
+        <button id="btn-copy-code" class="btn btn-ghost btn-sm">Salin</button>
+      </div>
+      <div class="player-list" id="lobby-players"></div>
+      <div class="color-picker" id="color-picker"></div>
+      <div id="host-settings" style="display:none">
+        <h3>Pengaturan</h3>
+        <div class="setting-row">
+          <label>Warga Bermasalah</label>
+          <select id="set-impostors"><option value="1">1</option><option value="2">2</option></select>
+        </div>
+        <div class="setting-row">
+          <label>Jumlah Tugas</label>
+          <select id="set-tasks">
+            <option value="3">3</option><option value="4">4</option>
+            <option value="5" selected>5</option><option value="6">6</option><option value="7">7</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label>Waktu Diskusi (detik)</label>
+          <select id="set-discussion">
+            <option value="30">30</option><option value="45">45</option>
+            <option value="60" selected>60</option><option value="90">90</option><option value="120">120</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label>Waktu Voting (detik)</label>
+          <select id="set-voting">
+            <option value="15">15</option><option value="30" selected>30</option>
+            <option value="45">45</option><option value="60">60</option>
+          </select>
+        </div>
+        <button id="btn-start-game" class="btn btn-accent">MULAI PERMAINAN</button>
+      </div>
+      <p id="lobby-waiting" class="lobby-msg">Menunggu host memulai...</p>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="screen-game" class="screen">
+    <!-- Task progress bar -->
+    <div class="hud-top">
+      <div class="task-bar-wrap">
+        <div class="task-bar" id="task-bar"></div>
+        <span class="task-label">Tugas KKN</span>
+      </div>
+      <div id="sabotage-alert" class="sab-alert" style="display:none"></div>
+    </div>
+
+    <!-- Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Joystick (mobile) -->
+    <div id="joystick-zone" class="joystick-zone">
+      <div class="joystick-base" id="joystick-base">
+        <div class="joystick-knob" id="joystick-knob"></div>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="hud-actions" id="hud-actions">
+      <button id="btn-use" class="btn-action btn-use" style="display:none">GUNAKAN</button>
+      <button id="btn-report" class="btn-action btn-report" style="display:none">LAPOR</button>
+      <button id="btn-kill" class="btn-action btn-kill" style="display:none">BUNUH</button>
+      <button id="btn-vent" class="btn-action btn-vent" style="display:none">VENT</button>
+      <button id="btn-sabotage" class="btn-action btn-sab" style="display:none">SABOTASE</button>
+      <button id="btn-emergency" class="btn-action btn-emg">KUMPUL!</button>
+    </div>
+
+    <!-- Task list toggle -->
+    <button id="btn-tasklist" class="btn-tasks">📋</button>
+    <div id="task-panel" class="task-panel" style="display:none">
+      <h3>Daftar Tugas</h3>
+      <ul id="task-list"></ul>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('task-panel').style.display='none'">Tutup</button>
+    </div>
+
+    <!-- Sabotage menu (impostor) -->
+    <div id="sab-menu" class="sab-menu" style="display:none">
+      <h3>Sabotase</h3>
+      <button class="btn btn-danger" onclick="game.doSabotage('listrik')">⚡ Listrik Mati</button>
+      <button class="btn btn-danger" onclick="game.doSabotage('server')">🖥️ Server Down</button>
+      <button class="btn btn-danger" onclick="game.doSabotage('hujan')">🌧️ Hujan Deras</button>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('sab-menu').style.display='none'">Batal</button>
+    </div>
+  </div>
+
+  <!-- TASK MINIGAME OVERLAY -->
+  <div id="screen-task" class="screen overlay" style="display:none">
+    <div class="task-window">
+      <div class="task-header">
+        <h3 id="task-title">Tugas</h3>
+        <button id="btn-task-close" class="btn-close">✕</button>
+      </div>
+      <canvas id="task-canvas" width="360" height="400"></canvas>
+    </div>
+  </div>
+
+  <!-- MEETING / DISCUSSION -->
+  <div id="screen-meeting" class="screen overlay" style="display:none">
+    <div class="meeting-panel">
+      <h2 id="meeting-title">RAPAT WARGA</h2>
+      <p id="meeting-subtitle"></p>
+      <div id="meeting-timer" class="meeting-timer"></div>
+      <div id="meeting-players" class="meeting-players"></div>
+      <div id="chat-area" class="chat-area">
+        <div id="chat-messages" class="chat-messages"></div>
+        <div class="chat-input-wrap">
+          <input type="text" id="chat-input" maxlength="200" placeholder="Ketik pesan..." autocomplete="off">
+          <button id="btn-chat-send" class="btn btn-sm btn-primary">Kirim</button>
+        </div>
+      </div>
+      <div id="vote-area" class="vote-area" style="display:none">
+        <h3>Pilih yang akan dikeluarkan:</h3>
+        <div id="vote-buttons"></div>
+        <button id="btn-skip-vote" class="btn btn-ghost">Lewati</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VOTE RESULT -->
+  <div id="screen-eject" class="screen overlay" style="display:none">
+    <div class="eject-anim">
+      <div class="eject-text" id="eject-text"></div>
+      <div class="eject-role" id="eject-role"></div>
+    </div>
+  </div>
+
+  <!-- GAME OVER -->
+  <div id="screen-gameover" class="screen overlay" style="display:none">
+    <div class="gameover-panel">
+      <h1 id="gameover-title"></h1>
+      <div id="gameover-players"></div>
+      <button id="btn-back-lobby" class="btn btn-primary" style="display:none">Kembali ke Lobi</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/map-mojo.js"></script>
+  <script src="/js/tasks.js"></script>
+  <script src="/js/game.js"></script>
+  <script src="/js/pwa.js"></script>
+</body>
+</html>

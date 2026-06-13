@@ -1,0 +1,438 @@
+/* ═══════════════════════════════════════════
+   MOJO CREW — Stylesheet
+   Theme: Deep forest green
+   ═══════════════════════════════════════════ */
+
+:root {
+  --primary: #1b4332;
+  --secondary: #2d6a4f;
+  --accent: #74c69d;
+  --bg: #081c15;
+  --bg-panel: #0d2818;
+  --text: #d8f3dc;
+  --text-dim: #95b8a4;
+  --danger: #e63946;
+  --warning: #ffd166;
+  --success: #2a9d8f;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.screen { display: none; position: fixed; inset: 0; z-index: 1; }
+.screen.active { display: flex; }
+.screen.overlay { z-index: 100; background: rgba(0,0,0,0.85); display: none; }
+.screen.overlay.active { display: flex; }
+
+/* ─── Buttons ─── */
+.btn {
+  padding: 12px 28px;
+  border: none; border-radius: 8px;
+  font-size: 16px; font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.btn:active { transform: scale(0.95); }
+.btn-primary { background: var(--accent); color: var(--bg); }
+.btn-secondary { background: var(--secondary); color: var(--text); }
+.btn-accent { background: var(--warning); color: var(--bg); font-size: 18px; width: 100%; margin-top: 12px; }
+.btn-ghost { background: transparent; color: var(--text-dim); border: 1px solid var(--text-dim); }
+.btn-danger { background: var(--danger); color: white; width: 100%; margin: 4px 0; }
+.btn-sm { padding: 6px 14px; font-size: 13px; }
+
+/* ─── Title Screen ─── */
+#screen-title {
+  flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, var(--primary) 0%, var(--bg) 100%);
+}
+.game-title {
+  font-size: clamp(56px, 14vw, 100px);
+  font-weight: 900;
+  text-align: center;
+  line-height: 0.95;
+  color: var(--accent);
+  text-shadow: 0 4px 20px rgba(116,198,157,0.3);
+  margin-bottom: 8px;
+}
+.subtitle {
+  color: var(--text-dim);
+  font-size: 14px;
+  margin-bottom: 32px;
+  text-align: center;
+}
+.title-buttons {
+  display: flex; flex-direction: column; gap: 12px;
+  width: 240px;
+}
+.title-buttons .btn { width: 100%; }
+.credit {
+  position: fixed; bottom: 16px;
+  color: var(--text-dim); font-size: 11px; opacity: 0.6;
+}
+
+/* ─── Name / Join Screen ─── */
+#screen-name {
+  flex-direction: column; align-items: center; justify-content: center;
+}
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--secondary);
+  border-radius: 12px;
+  padding: 28px;
+  width: 90%; max-width: 360px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.panel h2 { text-align: center; color: var(--accent); }
+.panel input {
+  width: 100%; padding: 12px 16px;
+  background: var(--bg); color: var(--text);
+  border: 1px solid var(--secondary); border-radius: 8px;
+  font-size: 16px; text-align: center;
+  outline: none;
+}
+.panel input:focus { border-color: var(--accent); }
+.panel input::placeholder { color: var(--text-dim); }
+
+/* ─── Lobby ─── */
+#screen-lobby {
+  flex-direction: column; align-items: center; justify-content: flex-start;
+  overflow-y: auto; padding: 16px;
+}
+.lobby-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--secondary);
+  border-radius: 12px;
+  padding: 20px;
+  width: 100%; max-width: 420px;
+}
+.lobby-header { text-align: center; margin-bottom: 16px; }
+.lobby-header h2 { color: var(--text-dim); font-size: 13px; letter-spacing: 3px; }
+.room-code {
+  font-size: 36px; font-weight: 900;
+  color: var(--warning); letter-spacing: 6px;
+  margin: 4px 0;
+}
+.player-list {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 16px;
+}
+.player-chip {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--bg); padding: 6px 12px;
+  border-radius: 20px; font-size: 13px;
+}
+.player-chip .dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  display: inline-block;
+}
+.color-picker {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 16px; justify-content: center;
+}
+.color-swatch {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 2px solid transparent; cursor: pointer;
+  transition: transform 0.15s;
+}
+.color-swatch.selected { border-color: white; transform: scale(1.2); }
+.color-swatch.taken { opacity: 0.3; cursor: default; }
+
+.setting-row {
+  display: flex; justify-content: space-between;
+  align-items: center; padding: 6px 0;
+}
+.setting-row label { color: var(--text-dim); font-size: 14px; }
+.setting-row select {
+  background: var(--bg); color: var(--text);
+  border: 1px solid var(--secondary); border-radius: 6px;
+  padding: 4px 8px; font-size: 14px;
+}
+.lobby-msg { text-align: center; color: var(--text-dim); margin-top: 12px; }
+h3 { color: var(--accent); font-size: 14px; margin: 10px 0 6px; letter-spacing: 1px; }
+
+/* ─── Game HUD ─── */
+.hud-top {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 50; padding: 8px 12px;
+}
+.task-bar-wrap {
+  background: var(--bg);
+  border: 1px solid var(--secondary);
+  border-radius: 6px;
+  height: 22px; position: relative;
+  overflow: hidden;
+}
+.task-bar {
+  height: 100%; width: 0%;
+  background: var(--accent);
+  border-radius: 6px;
+  transition: width 0.5s;
+}
+.task-label {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 11px; font-weight: 700;
+  color: var(--text); text-shadow: 0 1px 3px black;
+}
+.sab-alert {
+  background: var(--danger);
+  color: white; text-align: center;
+  padding: 6px; border-radius: 6px;
+  font-weight: 700; margin-top: 4px;
+  animation: flash 0.5s infinite alternate;
+}
+@keyframes flash { to { opacity: 0.6; } }
+
+#game-canvas {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  background: var(--bg);
+}
+
+/* ─── Joystick ─── */
+.joystick-zone {
+  position: fixed; bottom: 20px; left: 20px;
+  z-index: 60; pointer-events: auto;
+}
+.joystick-base {
+  width: 120px; height: 120px;
+  background: rgba(255,255,255,0.08);
+  border: 2px solid rgba(255,255,255,0.15);
+  border-radius: 50%;
+  position: relative;
+  touch-action: none;
+}
+.joystick-knob {
+  width: 48px; height: 48px;
+  background: rgba(116,198,157,0.5);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* ─── Action buttons ─── */
+.hud-actions {
+  position: fixed; bottom: 20px; right: 16px;
+  z-index: 60;
+  display: flex; flex-direction: column; gap: 8px;
+  align-items: flex-end;
+}
+.btn-action {
+  width: 64px; height: 64px;
+  border-radius: 50%; border: none;
+  font-size: 10px; font-weight: 900;
+  cursor: pointer; color: white;
+  display: flex; align-items: center; justify-content: center;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+.btn-use { background: var(--secondary); }
+.btn-report { background: var(--warning); color: var(--bg); }
+.btn-kill { background: var(--danger); }
+.btn-vent { background: #6930c3; }
+.btn-sab { background: #9d4edd; }
+.btn-emg { background: var(--danger); font-size: 9px; width: 56px; height: 56px; }
+.btn-action:disabled { opacity: 0.3; }
+
+.btn-tasks {
+  position: fixed; top: 40px; right: 12px;
+  z-index: 60;
+  background: var(--bg-panel); border: 1px solid var(--secondary);
+  border-radius: 8px; padding: 6px 10px;
+  font-size: 20px; cursor: pointer;
+}
+.task-panel {
+  position: fixed; top: 60px; right: 12px;
+  z-index: 70;
+  background: var(--bg-panel);
+  border: 1px solid var(--secondary);
+  border-radius: 10px;
+  padding: 12px; width: 220px;
+}
+.task-panel ul { list-style: none; }
+.task-panel li {
+  padding: 4px 0; font-size: 13px;
+  color: var(--text-dim);
+}
+.task-panel li.done { text-decoration: line-through; color: var(--accent); }
+.task-panel li .task-room { font-size: 11px; color: var(--text-dim); opacity: 0.6; }
+
+/* ─── Sabotage menu ─── */
+.sab-menu {
+  position: fixed; bottom: 100px; right: 16px;
+  z-index: 70;
+  background: var(--bg-panel);
+  border: 1px solid var(--danger);
+  border-radius: 10px; padding: 12px;
+  width: 200px;
+}
+
+/* ─── Task Minigame ─── */
+#screen-task {
+  align-items: center; justify-content: center;
+}
+.task-window {
+  background: var(--bg-panel);
+  border: 2px solid var(--secondary);
+  border-radius: 14px;
+  padding: 0;
+  width: 90%; max-width: 380px;
+  overflow: hidden;
+}
+.task-header {
+  display: flex; justify-content: space-between;
+  align-items: center; padding: 12px 16px;
+  background: var(--primary);
+}
+.task-header h3 { margin: 0; font-size: 16px; }
+.btn-close {
+  background: none; border: none;
+  color: var(--text); font-size: 22px;
+  cursor: pointer;
+}
+#task-canvas { width: 100%; display: block; background: var(--bg); }
+
+/* ─── Meeting ─── */
+#screen-meeting {
+  align-items: center; justify-content: center;
+}
+.meeting-panel {
+  background: var(--bg-panel);
+  border: 2px solid var(--danger);
+  border-radius: 14px;
+  padding: 20px;
+  width: 95%; max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.meeting-panel h2 {
+  text-align: center;
+  color: var(--danger);
+  letter-spacing: 3px;
+}
+#meeting-subtitle {
+  text-align: center; font-size: 13px;
+  color: var(--text-dim); margin-bottom: 10px;
+}
+.meeting-timer {
+  text-align: center; font-size: 28px;
+  font-weight: 900; color: var(--warning);
+  margin: 6px 0;
+}
+.meeting-players {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin: 8px 0;
+}
+.meeting-player {
+  display: flex; align-items: center; gap: 5px;
+  background: var(--bg); padding: 5px 10px;
+  border-radius: 6px; font-size: 13px;
+}
+.meeting-player .dot { width: 12px; height: 12px; border-radius: 50%; }
+.meeting-player.dead { opacity: 0.3; text-decoration: line-through; }
+
+.chat-area { margin: 8px 0; }
+.chat-messages {
+  height: 120px; overflow-y: auto;
+  background: var(--bg); border-radius: 6px;
+  padding: 6px; margin-bottom: 6px;
+}
+.chat-msg {
+  padding: 2px 0; font-size: 13px;
+}
+.chat-msg .name { font-weight: 700; }
+.chat-input-wrap { display: flex; gap: 4px; }
+.chat-input-wrap input {
+  flex: 1; padding: 8px; font-size: 14px;
+  background: var(--bg); color: var(--text);
+  border: 1px solid var(--secondary); border-radius: 6px;
+  outline: none;
+}
+
+.vote-area { margin-top: 10px; }
+.vote-area h3 { text-align: center; margin-bottom: 8px; }
+#vote-buttons {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  justify-content: center;
+}
+.vote-btn {
+  display: flex; align-items: center; gap: 5px;
+  background: var(--secondary); border: none;
+  border-radius: 8px; padding: 8px 14px;
+  color: white; font-size: 13px; font-weight: 600;
+  cursor: pointer;
+}
+.vote-btn .dot { width: 14px; height: 14px; border-radius: 50%; }
+.vote-btn:hover { background: var(--accent); color: var(--bg); }
+
+/* ─── Ejection ─── */
+#screen-eject {
+  align-items: center; justify-content: center;
+  flex-direction: column;
+}
+.eject-anim { text-align: center; }
+.eject-text {
+  font-size: 22px; font-weight: 700;
+  color: var(--text);
+  animation: ejectSlide 3s ease-out;
+}
+.eject-role {
+  font-size: 16px; color: var(--text-dim);
+  margin-top: 10px;
+}
+@keyframes ejectSlide {
+  0% { transform: translateY(200px) scale(1.5); opacity: 0; }
+  30% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { opacity: 1; }
+}
+
+/* ─── Game Over ─── */
+#screen-gameover {
+  align-items: center; justify-content: center;
+}
+.gameover-panel {
+  text-align: center;
+  max-width: 420px; width: 90%;
+}
+.gameover-panel h1 {
+  font-size: 32px; margin-bottom: 16px;
+}
+#gameover-players {
+  display: flex; flex-direction: column; gap: 6px;
+  margin-bottom: 20px;
+}
+.go-player {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--bg-panel); padding: 8px 14px;
+  border-radius: 8px; font-size: 14px;
+}
+.go-player .role { font-size: 12px; font-weight: 700; }
+.go-player .role.imp { color: var(--danger); }
+.go-player .role.crew { color: var(--accent); }
+
+/* ─── Responsive ─── */
+@media (max-width: 420px) {
+  .game-title { font-size: 52px; }
+  .btn-action { width: 56px; height: 56px; font-size: 9px; }
+  .joystick-base { width: 100px; height: 100px; }
+  .joystick-knob { width: 40px; height: 40px; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 4px; }
